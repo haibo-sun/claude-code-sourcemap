@@ -49,3 +49,5 @@ No automated test suite exists in this repository.
 - The `--legacy-peer-deps` flag is required for `npm install` due to React canary version peer dependency conflicts.
 - The build uses four custom Bun plugins (bun-bundle-shim, react-compiler-runtime, native-stubs, text-loader) defined in `build.ts`.
 - About 25 source files are stubbed out (Anthropic-internal features); these stubs are functional no-ops.
+- Redacted secrets (e.g., `ANTHROPIC_API_KEY` set as a "Redacted Secret") are masked to placeholder values at runtime. The CLI validates API key format and will reject placeholders. To test actual API calls, ensure the key is provided as a plain (non-redacted) secret or set directly in the shell.
+- The `agents` subcommand (`node dist/cli.js agents`) is useful for verifying the CLI loads correctly without needing a valid API key.
